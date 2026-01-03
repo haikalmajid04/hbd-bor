@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Birthday BOR! - Ulang Tahun Pacarku</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        :root {
+            --superman-red: #e62429;
+            --superman-blue: #0276fd;
+            --superman-yellow: #ffd700;
+            --super-dark: #0f0f1a;
+        }
+        
+        body {
+            background-color: var(--super-dark);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(14, 28, 67, 0.8) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(230, 36, 41, 0.6) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Superman Header */
+        .superman-header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--superman-red);
+            background: linear-gradient(to bottom, rgba(14, 28, 67, 0.9), rgba(2, 118, 253, 0.7));
+        }
+        
+        .superman-logo {
+            width: 150px;
+            height: 150px;
+            background-color: var(--superman-yellow);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            border: 5px solid var(--superman-red);
+        }
+        
+        .superman-logo::before {
+            content: "S";
+            font-family: 'Impact', sans-serif;
+            font-size: 6rem;
+            font-weight: bold;
+            color: var(--superman-red);
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .superman-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(to right, var(--superman-red), var(--superman-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .superman-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ddd;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .super-card {
+            background: linear-gradient(145deg, rgba(14, 28, 67, 0.8), rgba(2, 118, 253, 0.3));
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid var(--superman-red);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .super-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--superman-red), var(--superman-yellow), var(--superman-blue));
+        }
+        
+        .super-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+        
+        .super-card h2 {
+            color: var(--superman-yellow);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .super-card h2 i {
+            color: var(--superman-red);
+        }
+        
+        /* Superman Stats */
+        .super-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--superman-yellow);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Photo Gallery */
+        .super-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .super-photo {
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--superman-red);
+            position: relative;
+        }
+        
+        .super-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .super-photo:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Powers Section */
+        .powers-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .powers-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .powers-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .powers-list li i {
+            color: var(--superman-red);
+            font-size: 1.2rem;
+        }
+        
+        /* Countdown */
+        .super-countdown {
+            text-align: center;
+            background: linear-gradient(45deg, rgba(14, 28, 67, 0.9), rgba(230, 36, 41, 0.8));
+            padding: 40px 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 3px solid var(--superman-yellow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .super-countdown::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        .super-countdown h2 {
+            color: var(--superman-yellow);
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-unit {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px 15px;
+            border-radius: 10px;
+            min-width: 100px;
+            border: 2px solid var(--superman-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--superman-red);
+            text-shadow: 0 0 10px rgba(230, 36, 41, 0.7);
+            margin-bottom: 5px;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--superman-yellow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Message Form */
+        .super-form {
+            background: linear-gradient(145deg, rgba(14, 28, 67, 0.9), rgba(2, 118, 253, 0.4));
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+            border: 2px solid var(--superman-red);
+        }
+        
+        .super-form h2 {
+            color: var(--superman-yellow);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ddd;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--superman-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: white;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--superman-red);
+            box-shadow: 0 0 10px rgba(230, 36, 41, 0.5);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .super-btn {
+            background: linear-gradient(to right, var(--superman-red), var(--superman-blue));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .super-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(to right, var(--superman-blue), var(--superman-red));
+        }
+        
+        /* Surprise Button */
+        .surprise-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .surprise-btn {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--superman-red), var(--superman-yellow), var(--superman-blue));
+            background-size: 200% 200%;
+            border-radius: 50px;
+            animation: gradientShift 3s infinite, pulse 2s infinite;
+            border: none;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .surprise-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        .super-footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(45deg, rgba(14, 28, 67, 0.9), rgba(230, 36, 41, 0.8));
+            border-radius: 15px;
+            margin-top: 20px;
+            border-top: 5px solid var(--superman-yellow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .super-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffd700' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .super-footer p {
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .social-icons a {
+            color: var(--superman-yellow);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            color: var(--superman-red);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes fly {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-1000px) translateX(100px); }
+        }
+        
+        /* Superman Flying Animation */
+        .superman-fly {
+            position: fixed;
+            top: 100%;
+            left: -200px;
+            font-size: 5rem;
+            z-index: 1000;
+            animation: fly 20s linear infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .superman-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-timer {
+                gap: 10px;
+            }
+            
+            .countdown-unit {
+                min-width: 80px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.2rem;
+            }
+            
+            .super-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Superman Flying Animation -->
+    <div class="superman-fly" id="flyingSuperman">🦸‍♂️</div>
+    
+    <div class="container">
+        <header class="superman-header">
+            <div class="superman-logo"></div>
+            <h1>Super Birthday!</h1>
+            <p>Untuk pahlawan super di hidupku! Hari ini adalah hari spesialmu, pahlawanku. Kamu lebih hebat dari Superman, lebih kuat dari Batman, dan lebih berarti dari semua pahlawan super lainnya!</p>
+            <p><i class="fas fa-quote-left"></i> Kamu adalah Superman di hidupku, selalu menyelamatkan hari-hariku dengan cintamu <i class="fas fa-quote-right"></i></p>
+        </header>
+        
+        <div class="main-content">
+            <div class="super-card">
+                <h2><i class="fas fa-user-secret"></i> Identitas Rahasia</h2>
+                <p>Di mata dunia, kamu mungkin orang biasa. Tapi bagiku, kamu adalah pahlawan super dengan kekuatan luar biasa!</p>
+                <div class="super-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Kekuatan Cinta</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Daya Tarik</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Kesetiaan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">1000%</div>
+                        <div class="stat-label">Kehebatan</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="super-card">
+                <h2><i class="fas fa-camera"></i> Galeri Pahlawan</h2>
+                <p>Momen-momen di mana kamu menunjukkan kekuatan supermu:</p>
+                <div class="super-gallery">
+                    <div class="super-photo">
+                        <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Super Moment 1">
+                    </div>
+                    <div class="super-photo">
+                        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Super Moment 2">
+                    </div>
+                    <div class="super-photo">
+                        <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Super Moment 3">
+                    </div>
+                    <div class="super-photo">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Super Moment 4">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="super-card">
+                <h2><i class="fas fa-bolt"></i> Kekuatan Supermu</h2>
+                <p>Inilah kekuatan-kuatan super yang membuatmu spesial:</p>
+                <ul class="powers-list">
+                    <li><i class="fas fa-heart"></i> <strong>Super Cinta</strong> - Kamu punya kekuatan untuk membuatku merasa dicintai setiap hari</li>
+                    <li><i class="fas fa-laugh-beam"></i> <strong>Super Senyuman</strong> - Senyumanmu bisa menerangi hari terkelam</li>
+                    <li><i class="fas fa-hands-helping"></i> <strong>Super Dukungan</strong> - Selalu ada untukku bagaimanapun keadaannya</li>
+                    <li><i class="fas fa-star"></i> <strong>Super Bakat</strong> - Kamu hebat dalam segala hal yang kamu lakukan</li>
+                    <li><i class="fas fa-shield-alt"></i> <strong>Super Perlindungan</strong> - Selalu melindungi orang-orang yang kamu sayangi</li>
+                    <li><i class="fas fa-infinity"></i> <strong>Super Kesabaran</strong> - Sabar menghadapi segalanya, termasuk keajaibanku</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="super-countdown">
+            <h2><i class="fas fa-rocket"></i> Hitung Mundur Peluncuran Pesta!</h2>
+            <div class="countdown-timer">
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Hari</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Jam</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Menit</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Detik</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="super-form">
+            <h2><i class="fas fa-envelope-open-text"></i> Pesan Rahasia untuk Pahlawanku</h2>
+            <form id="superMessageForm">
+                <div class="form-group">
+                    <label for="messageTitle">Kode Rahasia (Judul Pesan):</label>
+                    <input type="text" id="messageTitle" placeholder="Contoh: Untuk Superman di Hatiku" required>
+                </div>
+                <div class="form-group">
+                    <label for="messageType">Jenis Pesan:</label>
+                    <select id="messageType" required>
+                        <option value="">Pilih jenis pesan...</option>
+                        <option value="love">Pesan Cinta</option>
+                        <option value="wish">Harapan Ulang Tahun</option>
+                        <option value="memory">Kenangan Spesial</option>
+                        <option value="future">Rencana Masa Depan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="messageContent">Isi Pesan Rahasia:</label>
+                    <textarea id="messageContent" placeholder="Tuliskan pesan super rahasia untuk pahlawan supermu di sini..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="senderName">Kode Nama Pengirim:</label>
+                    <input type="text" id="senderName" placeholder="Nama rahasiamu" required>
+                </div>
+                <button type="submit" class="super-btn"><i class="fas fa-paper-plane"></i> Kirim Pesan Super</button>
+            </form>
+        </div>
+        
+        <div class="surprise-container">
+            <button class="surprise-btn" id="surpriseButton">
+                <i class="fas fa-gift"></i> Aktifkan Mode Super Birthday!
+            </button>
+        </div>
+        
+        <footer class="super-footer">
+            <p>Dibuat dengan <i class="fas fa-heart" style="color: #e62429;"></i> untuk Superman di hidupku</p>
+            <p>© 2023 - Super Birthday! Semua kekuatan super dilindungi undang-undang cinta</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            // Set the date of the party (change to your actual party date)
+            const partyDate = new Date();
+            partyDate.setDate(partyDate.getDate() + 1); // Set to tomorrow
+            partyDate.setHours(19, 30, 0, 0); // Set to 7:30 PM
+            
+            const now = new Date().getTime();
+            const timeLeft = partyDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.querySelector('.super-countdown h2').innerHTML = '<i class="fas fa-glass-cheers"></i> Pesta Super Sudah Dimulai!';
+                document.querySelector('.countdown-timer').innerHTML = '<p style="font-size: 1.5rem;">Waktunya pesta! Superman sudah sampai di lokasi!</p>';
+            }
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Form submission
+        document.getElementById('superMessageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('messageTitle').value;
+            const type = document.getElementById('messageType').value;
+            const content = document.getElementById('messageContent').value;
+            const sender = document.getElementById('senderName').value;
+            
+            // Create a super alert with the message
+            const typeNames = {
+                'love': 'Pesan Cinta',
+                'wish': 'Harapan Ulang Tahun',
+                'memory': 'Kenangan Spesial',
+                'future': 'Rencana Masa Depan'
+            };
+            
+            alert(`🚀 PESAN SUPER TERKIRIM! 🚀\n\nKode Rahasia: ${title}\nJenis Pesan: ${typeNames[type] || type}\nDari: ${sender}\n\nIsi Pesan Super: "${content}"\n\nPesanmu sudah dikirim ke markas Superman! ❤️`);
+            
+            // Reset form
+            document.getElementById('superMessageForm').reset();
+            
+            // Create flying Superman effect
+            createFlyingSuperman();
+        });
+        
+        // Surprise button
+        document.getElementById('surpriseButton').addEventListener('click', function() {
+            // Change the button text and disable it
+            this.innerHTML = '<i class="fas fa-check"></i> Mode Super Birthday Aktif!';
+            this.disabled = true;
+            this.style.background = 'linear-gradient(45deg, #4CAF50, #2E7D32)';
+            this.style.animation = 'pulse 2s infinite';
+            
+            // Create multiple flying Supermen
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFlyingSuperman();
+                }, i * 300);
+            }
+            
+            // Play Superman theme (in real implementation, you would use actual audio)
+            const messages = [
+                "🎵 Dun dun dun dun... SUPER BIRTHDAY! 🎵",
+                "💥 KABOOM! 💥 Selamat ulang tahun pahlawan superku!",
+                "🦸‍♂️ Superman lebih keren, tapi kamu lebih spesial!",
+                "🎉 Ini adalah tahun di mana kamu akan mencapai level superhero baru!",
+                "❤️ Aku bersyukur setiap hari karena memiliki Superman di hidupku!"
+            ];
+            
+            // Show multiple alerts with Superman messages
+            let delay = 0;
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    if (index === messages.length - 1) {
+                        alert(message + "\n\nSelamat ulang tahun sayang! Aku mencintaimu lebih dari apapun! 💖");
+                    } else {
+                        alert(message);
+                    }
+                }, delay);
+                delay += 1500;
+            });
+            
+            // Change background to more exciting
+            document.body.style.backgroundImage = 
+                "radial-gradient(circle at 10% 20%, rgba(14, 28, 67, 0.9) 0%, transparent 20%), " +
+                "radial-gradient(circle at 90% 80%, rgba(230, 36, 41, 0.8) 0%, transparent 20%), " +
+                "radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.3) 0%, transparent 50%)";
+        });
+        
+        // Create flying Superman effect
+        function createFlyingSuperman() {
+            const flyingSuperman = document.createElement('div');
+            flyingSuperman.className = 'superman-fly';
+            flyingSuperman.textContent = '🦸‍♂️';
+            flyingSuperman.style.left = Math.random() * 100 + 'vw';
+            flyingSuperman.style.fontSize = (Math.random() * 3 + 3) + 'rem';
+            flyingSuperman.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            flyingSuperman.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            document.body.appendChild(flyingSuperman);
+            
+            // Remove Superman after animation
+            setTimeout(() => {
+                flyingSuperman.remove();
+            }, 20000);
+        }
+        
+        // Add some initial flying Supermen on load
+        window.addEventListener('load', function() {
+            for(let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createFlyingSuperman();
+                }, i * 2000);
+            }
+        });
+        
+        // Make Superman fly when clicking anywhere
+        let clickCount = 0;
+        document.addEventListener('click', function(e) {
+            if (e.target.id !== 'surpriseButton' && clickCount < 20) {
+                createFlyingSuperman();
+                clickCount++;
+            }
+        });
+    </script>
+</body>
+</html>
